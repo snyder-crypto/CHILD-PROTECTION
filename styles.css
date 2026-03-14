@@ -1,0 +1,572 @@
+
+:root {
+    /* Primary Colors: Trust, Stability, Professionalism */
+    --color-primary-dark: Navy;       /* Deep Navy */
+    --color-primary-main: #2929ab;       /* Reliable Blue */
+    --color-primary-light: #0d0d7a;      /* Light Background Blue */
+
+    /* Secondary Colors: Hope, Warmth, Youth */
+    --color-accent-warm: #b11d1d;        /* Sunflower Yellow */
+    --color-accent-soft: #565050;        /* Soft Teal */
+
+    /* Functional Colors: Urgency, Safety, Success */
+    --color-u/* =========================================
+   1. ROOT VARIABLES & THEME CONFIGURATION
+   ========================================= */rgent: #352d2e;             /* Emergency Red */
+    --color-urgent-hover: #4e4849;
+    --color-success: #1212a4;            /* Growth Green */
+    --color-warning: #1414bd;            /* Caution Orange */
+
+    /* Neutrals */
+    --color-text-main: #1e1e6e;
+    --color-text-muted: #18184e;
+    --color-white: #181854;
+    --color-bg-off: #1111b3;
+    --color-border: #0f0f5c;
+
+    /* Spacing & Layout */
+    --container-width: 1200px;
+    --header-height: 80px;
+    --border-radius: 8px;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+
+    /* Typography */
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-heading: 'Georgia', serif; /* Serif for headings adds authority/tradition */
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    background-color: var(--color-white);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-primary-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1.5rem;
+    color: var(--color-text-muted);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================================
+   3. UTILITIES & LAYOUT
+   ========================================= */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.justify-between { justify-content: space-between; }
+.align-center { align-items: center; }
+.grid { display: grid; gap: 30px; }
+
+/* Grid Helpers */
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* =========================================
+   4. BUTTONS (Critical for Action)
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+    background-color: var(--color-primary-main);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-accent {
+    background-color: var(--color-accent-warm);
+    color: var(--color-primary-dark);
+}
+
+.btn-accent:hover {
+    background-color: #075c12;
+}
+
+/* URGENT BUTTON: For Reporting Abuse */
+.btn-urgent {
+    background-color: var(--color-urgent);
+    color: var(--color-white);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulse-red 2s infinite;
+}
+
+.btn-urgent:hover {
+    background-color: var(--color-urgent-hover);
+    transform: scale(1.05);
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(103, 7, 7, 0.99); }
+    70% { box-shadow: 0 0 0 10px rgba(217, 4, 41, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 4, 41, 0); }
+}
+
+/* =========================================
+   5. HEADER & NAVIGATION
+   ========================================= */
+header {
+    background-color: var(--color-white);
+    height: var(--header-height);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    color: var(--color-accent-warm);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: var(--color-text-main);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--color-accent-warm);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Mobile Menu Toggle (Hidden by default) */
+.mobile-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* =========================================
+   6. HERO SECTION
+   ========================================= */
+.hero {
+    position: relative;
+    height: 85vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-primary-light);
+    overflow: hidden;
+}
+
+/* Optional: Background Image Overlay */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15; /* Subtle texture */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   7. CARDS & SERVICES
+   ========================================= */
+.card {
+    background: var(--color-white);
+    padding: 40px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--color-primary-main);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-top-color: var(--color-accent-warm);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--color-primary-main);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.card p {
+    flex-grow: 1; /* Pushes content down if using flex */
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   8. REPORTING SECTION (High Priority)
+   ========================================= */
+.report-section {
+    background-color: #fff8f8; /* Very light red tint */
+    border-left: 6px solid var(--color-urgent);
+    position: relative;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.report-info h2 {
+    color: var(--color-urgent);
+    font-size: 2.5rem;
+}
+
+.report-info ul {
+    margin: 20px 0;
+}
+
+.report-info li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+    font-weight: 500;
+}
+
+.report-info li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-success);
+    font-weight: bold;
+}
+
+.report-form {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary-main);
+    box-shadow: 0 0 0 3px #530606;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.disclaimer {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* =========================================
+   9. STATS SECTION
+   ========================================= */
+.stats-section {
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+    padding: 60px 0;
+}
+
+.stats-section p {
+    color: #4f0b0b;
+}
+
+.stat-item h3 {
+    font-size: 3rem;
+    color: var(--color-accent-warm);
+    margin-bottom: 5px;
+    font-family: var(--font-main);
+    font-weight: 700;
+}
+
+/* =========================================
+   10. FOOTER
+   ========================================= */
+footer {
+    background-color: #400404;
+    color: #4b0404;
+    padding: 60px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    color: var(--color-white);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a:hover {
+    color: var(--color-accent-warm);
+    padding-left: 5px;
+}
+
+.emergency-contact {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.emergency-number {
+    font-size: 1.5rem;
+    color: var(--color-urgent);
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #380606;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   11. RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 2.8rem; }
+    .report-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 70px;
+    }
+
+    .nav-links {
+        display: none; /* In production, add JS toggle logic here */
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .hero {
+        height: auto;
+        padding: 100px 0 60px;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: 0 auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .report-form {
+        padding: 25px;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .hero-actions .btn {
+        width: auto;
+        margin-bottom: 0;
+    }
+}
+
+/* =========================================
+   12. ACCESSIBILITY UTILITIES
+   ========================================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary-dark);
+    color: #2c0101;
+    padding: 8px;
+    z-index: 2000;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
